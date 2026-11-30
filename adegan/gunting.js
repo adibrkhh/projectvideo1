@@ -7,15 +7,9 @@ Kertas.adegan("gunting", (c) => {
   const W = 820, H = 390, CX = 540, CY = 1160;
   const awalFilm = c.mulai === 0; // first scene: note already on the page at frame 0
 
-  // --- the note: one wrapper, two halves side by side ---
-  const pasangan = c.kertas({ x: CX, y: CY, w: W, h: H, robek: false, polos: false, bayang: false });
-  pasangan.isi.style.overflow = "visible";
-  const LH = W / 2 + 6; // half width incl. overlap (see benda.uang)
-  const opsi = { induk: pasangan, y: H / 2, w: W, h: H, nominal: c.d.nominal, tulisan: c.d.tulisan, bayang: false };
-  const kiri = benda.uang(c, { ...opsi, x: LH / 2, bagian: "kiri" });
-  const kanan = benda.uang(c, { ...opsi, x: W - LH / 2, bagian: "kanan" });
-  pasangan.classList.add("bayang"); // one shadow while whole; each half gets its own after the cut
-  gsap.set([kiri, kanan], { opacity: 1 });
+  // --- the note: two meshed halves ---
+  const belah = benda.uangBelah(c, { x: CX, y: CY, w: W, h: H, nominal: c.d.nominal, tulisan: c.d.tulisan });
+  const { pasangan, kiri, kanan, LH } = belah;
   if (awalFilm) gsap.set(pasangan, { opacity: 1 });
   else c.tempel(pasangan, "@0.1");
 
@@ -37,29 +31,10 @@ Kertas.adegan("gunting", (c) => {
   gsap.set(catatan, { rotation: -4, opacity: 0 });
   c.buka(catatan, "@1.35", { arah: "kanan", dur: 0.5 });
 
-  // --- scissors (paper-cut style), blades pointing down; pivot at (100,150) ---
+  // --- scissors (shared prop) ---
   const gw = 320, gh = 480;
-  const g = c.svg({ x: CX - gw / 2, y: 0, w: gw, h: gh, z: 70 });
-  g.setAttribute("viewBox", "0 0 200 300");
-  g.setAttribute("class", "alat"); // not .coretan: keep the fills
-  g.style.position = "absolute";
-  g.style.filter = "drop-shadow(0 8px 6px rgba(40,30,15,0.3))";
-  const bilah = (sisi) => {
-    const m = sisi; // -1 left blade, +1 right blade
-    const grp = buatSvg("g", {}, g);
-    buatSvg("path", { d: `M100 150 L ${100 - 16 * m} 150 L ${100 - 3 * m} 296 Z`, fill: "#c9ccd0", stroke: "var(--tinta)", "stroke-width": 4, "stroke-linejoin": "round" }, grp);
-    buatSvg("path", { d: `M${100 - 4 * m} 150 L ${100 + 26 * m} 84`, stroke: "var(--tinta)", "stroke-width": 13, "stroke-linecap": "round", fill: "none" }, grp);
-    buatSvg("ellipse", { cx: 100 + 44 * m, cy: 58, rx: 34, ry: 30, fill: "var(--merah)", stroke: "var(--tinta)", "stroke-width": 4 }, grp);
-    buatSvg("ellipse", { cx: 100 + 44 * m, cy: 58, rx: 18, ry: 15, fill: "var(--alas)", stroke: "var(--tinta)", "stroke-width": 3 }, grp);
-    return grp;
-  };
-  const bA = bilah(-1), bB = bilah(1);
-  buatSvg("circle", { cx: 100, cy: 150, r: 7, fill: "var(--tinta)" }, g);
-  const pivot = { svgOrigin: "100 150" };
-  const buka = (t, deg, d = 0.14) => {
-    tl.to(bA, { rotation: -deg, duration: d, ease: "power2.out", ...pivot }, t);
-    tl.to(bB, { rotation: deg, duration: d, ease: "power2.out", ...pivot }, t);
-  };
+  const gt = benda.gunting(c, { x: CX - gw / 2, y: 0, w: gw, z: 70 });
+  const g = gt.svg, bA = gt.bA, bB = gt.bB, pivot = gt.pivot, buka = gt.buka;
 
   const tPotong = c.t("potong");
   // Scissors come from BELOW, blades up, and cut upwards: the text zone above stays clear.
@@ -78,9 +53,7 @@ Kertas.adegan("gunting", (c) => {
 
   // --- the cut: halves jump apart, camera punch ---
   const r1 = -5, r2 = 6;
-  const BAYANG = "drop-shadow(0 6px 5px rgba(40,30,15,0.28)) drop-shadow(0 1px 1px rgba(0,0,0,0.18))";
-  tl.set(pasangan, { filter: "none" }, tPotong);
-  tl.set([kiri, kanan], { filter: BAYANG }, tPotong);
+  benda.bayangPisah(c, belah, tPotong);
   tl.to(kiri, { x: -70, rotation: r1, duration: 0.3, ease: "back.out(2.2)" }, tPotong);
   tl.to(kanan, { x: 70, rotation: r2, duration: 0.3, ease: "back.out(2.2)" }, tPotong);
   c.punch(tPotong, { skala: 1.07, akhir: 1 });

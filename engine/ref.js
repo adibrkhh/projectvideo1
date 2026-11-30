@@ -9,9 +9,11 @@
     if (typeof ref === "number") return ref;
     if (ref == null) return scene.mulai;
     const s = String(ref).trim();
-    if (s.startsWith("@")) {
-      const v = parseFloat(s.slice(1) || "0");
-      if (Number.isNaN(v)) throw new Error(`Referensi waktu tidak valid: "${ref}" (scene ${scene.id})`);
+    if (s.startsWith("@")) { // "@1.2", "@1.2+0.3"
+      const m = s.match(/^@(\d+(?:\.\d+)?)?((?:[+-]\d+(?:\.\d+)?)*)$/);
+      if (!m) throw new Error(`Referensi waktu tidak valid: "${ref}" (scene ${scene.id})`);
+      let v = parseFloat(m[1] || "0");
+      for (const o of m[2].match(/[+-]\d+(?:\.\d+)?/g) || []) v += parseFloat(o);
       return Math.round((scene.mulai + v) * 1000) / 1000;
     }
     const m = s.match(/^(.*?)(?:([+-])(\d+(?:\.\d+)?))?$/);

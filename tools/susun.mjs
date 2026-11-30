@@ -175,6 +175,17 @@ if (N.ambience?.nama) {
   else warn(`Ambience "${N.ambience.nama}" belum ada. Jalankan: node tools/sfx.mjs ${N.ambience.nama}`);
 }
 
+// Studio lanes: give overlapping SFX their own lane (display only; the render mixes everything).
+{
+  const akhirLajur = [];
+  for (const a of audio.filter((x) => x.id.startsWith("sfx-")).sort((p, q) => p.start - q.start)) {
+    let i = akhirLajur.findIndex((e) => e <= a.start);
+    if (i < 0) { i = akhirLajur.length; akhirLajur.push(0); }
+    akhirLajur[i] = a.start + a.dur;
+    a.lajur = 4 + i;
+  }
+}
+
 // ---------- write build/waktu.js ----------
 const WAKTU = {
   sumber, durasi, fps: FPS,
@@ -199,7 +210,7 @@ block("SCENE", scenes.map((sc) =>
 block("AUDIO", audio.map((a) =>
   `${ind}<audio id="${a.id}" src="${a.src}" data-start="${a.start}" data-duration="${a.dur}" data-volume="${a.vol}"` +
   (a.fadeIn ? ` data-fade-in="${a.fadeIn}"` : "") + (a.fadeOut ? ` data-fade-out="${a.fadeOut}"` : "") +
-  ` data-track-index="${a.id === "vo" ? 2 : a.id === "ambience" ? 3 : 4}"></audio>`).join("\n"));
+  ` data-track-index="${a.id === "vo" ? 2 : a.id === "ambience" ? 3 : a.lajur}"></audio>`).join("\n"));
 html = html.replace(/(data-ikut-durasi[^>]*?data-duration=")[^"]*(")/g, `$1${durasi}$2`);
 writeFileSync(P("index.html"), html);
 

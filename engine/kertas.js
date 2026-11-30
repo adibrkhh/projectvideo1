@@ -61,7 +61,9 @@
       s: scene, w: waktu, d: scene.data || {}, tl, el: akar, acak: rnd,
       mulai: waktu.mulai, akhir: waktu.akhir,
     };
-    c.panggung = buat("div", "panggung", akar);
+    // static frame keeps the stage inside the platforms' safe area; the camera moves .panggung inside it
+    c.bingkai = buat("div", "bingkai", akar);
+    c.panggung = buat("div", "panggung", c.bingkai);
     c.teks = buat("div", "lapis-teks", akar);
     c.t = (ref) => g.KertasRef.resolve(ref, waktu);
 
@@ -214,14 +216,14 @@
         const [a, b = ""] = String(teks).split("→").map((x) => x.trim());
         const sa = buat("span", "", isi, { position: "relative", display: "inline-block" });
         sa.textContent = a;
-        const sv = buatSvg("svg", { class: "coretan", viewBox: "0 0 100 100", preserveAspectRatio: "none" }, sa);
-        Object.assign(sv.style, { left: "-6%", top: "0", width: "112%", height: "100%" });
-        const ln = c.garis(sv, "M2 62 C 30 52, 70 50, 98 40", { warna: "var(--merah)", tebal: 9 });
-        ln.setAttribute("vector-effect", "non-scaling-stroke");
+        // strike-through: a marker bar that grows from the left (size-independent)
+        const ln = buat("div", "", sa, { position: "absolute", left: "-6%", width: "112%", top: "52%", height: "10px",
+          borderRadius: "5px", background: "var(--merah)", transformOrigin: "0 50%" });
+        gsap.set(ln, { rotation: -6, scaleX: 0 });
         isi.appendChild(document.createTextNode(" "));
         const sb = buat("span", "", isi);
         tl.fromTo(box, { opacity: 0 }, { opacity: 1, duration: 0.2, immediateRender: true }, c.mulai + 0.15);
-        c.gambar(ln, t, { dur: 0.3 });
+        tl.to(ln, { scaleX: 1, duration: 0.3, ease: "power1.inOut" }, t);
         c.ketik(sb, "→ " + b, t + 0.35, { cps: 12 });
       } else {
         isi.innerHTML = teks;
@@ -275,6 +277,55 @@
       <div class="uang-sudut kiri-bawah">${nominal}</div><div class="uang-sudut kanan-bawah">${nominal}</div>
       <div class="uang-tengah"><div class="uang-kecil">UANG KERTAS</div><div class="uang-besar">${tulisan}</div><div class="uang-kecil">— ${nominal} —</div></div>`;
     return luar;
+  };
+
+  // A whole-looking note made of two meshed halves that can later split apart.
+  // Returns { pasangan, kiri, kanan, LH }. pasangan is hidden until entered (c.tempel).
+  benda.uangBelah = (c, { induk = c.panggung, x = 540, y = 1100, w = 760, h = 360, nominal = "10", tulisan = "SEPULUH", rot = 0, z } = {}) => {
+    const LH = w / 2 + 6; // half width incl. overlap (see benda.uang)
+    const pasangan = c.kertas({ induk, x, y, w, h, rot, z, robek: false, polos: false, bayang: false });
+    pasangan.isi.style.overflow = "visible";
+    const opsi = { induk: pasangan, y: h / 2, w, h, nominal, tulisan, bayang: false };
+    const kiri = benda.uang(c, { ...opsi, x: LH / 2, bagian: "kiri" });
+    const kanan = benda.uang(c, { ...opsi, x: w - LH / 2, bagian: "kanan" });
+    gsap.set([kiri, kanan], { opacity: 1 });
+    pasangan.classList.add("bayang"); // one shadow while whole
+    return { pasangan, kiri, kanan, LH };
+  };
+  // Call when the halves separate: shadow moves from the pair to each half.
+  benda.bayangPisah = (c, belah, t) => {
+    const B = "drop-shadow(0 6px 5px rgba(40,30,15,0.28)) drop-shadow(0 1px 1px rgba(0,0,0,0.18))";
+    c.tl.set(belah.pasangan, { filter: "none" }, t);
+    c.tl.set([belah.kiri, belah.kanan], { filter: B }, t);
+  };
+
+  // Scissors, blades pointing down (rotate 180° for upward cuts). Pivot at (100,150) of a 200×300 box.
+  // Returns { svg, bA, bB, pivot, buka(t, deg, dur) } — svg starts hidden (opacity 0).
+  benda.gunting = (c, { induk = c.panggung, x = 0, y = 0, w = 200, z = 70 } = {}) => {
+    const h = w * 1.5;
+    const g = c.svg({ induk, x, y, w, h, z });
+    g.setAttribute("viewBox", "0 0 200 300");
+    g.setAttribute("class", "alat"); // not .coretan: keep the fills
+    Object.assign(g.style, { position: "absolute", left: px(x), top: px(y), zIndex: z, overflow: "visible",
+      filter: "drop-shadow(0 8px 6px rgba(40,30,15,0.3))" });
+    const bilah = (m) => {
+      const grp = buatSvg("g", {}, g);
+      buatSvg("path", { d: `M100 150 L ${100 - 16 * m} 150 L ${100 - 3 * m} 296 Z`, fill: "#c9ccd0", stroke: "var(--tinta)", "stroke-width": 4, "stroke-linejoin": "round" }, grp);
+      buatSvg("path", { d: `M${100 - 4 * m} 150 L ${100 + 26 * m} 84`, stroke: "var(--tinta)", "stroke-width": 13, "stroke-linecap": "round", fill: "none" }, grp);
+      buatSvg("ellipse", { cx: 100 + 44 * m, cy: 58, rx: 34, ry: 30, fill: "var(--merah)", stroke: "var(--tinta)", "stroke-width": 4 }, grp);
+      buatSvg("ellipse", { cx: 100 + 44 * m, cy: 58, rx: 18, ry: 15, fill: "var(--alas)", stroke: "var(--tinta)", "stroke-width": 3 }, grp);
+      return grp;
+    };
+    const bA = bilah(-1), bB = bilah(1);
+    buatSvg("circle", { cx: 100, cy: 150, r: 7, fill: "var(--tinta)" }, g);
+    const pivot = { svgOrigin: "100 150" };
+    gsap.set([bA, bB], { rotation: 0, ...pivot });
+    gsap.set(g, { opacity: 0 });
+    const buka = (t, deg, d = 0.14) => {
+      c.tl.to(bA, { rotation: -deg, duration: d, ease: "power2.out", ...pivot }, t);
+      c.tl.to(bB, { rotation: deg, duration: d, ease: "power2.out", ...pivot }, t);
+    };
+    return { svg: g, bA, bB, pivot, buka };
   };
 
   // Paper-cut silhouettes (SVG markup). Viewbox 0 0 400 480.
