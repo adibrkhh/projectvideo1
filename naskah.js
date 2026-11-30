@@ -8,7 +8,8 @@ globalThis.NASKAH = {
   lebar: 1080,
   tinggi: 1920,
   // Voiceover file produced by `npm run suara` (or tools/transkrip.py).
-  vo: { file: "assets/vo.mp3", kata: "assets/vo.words.json", volume: 1 },
+  // suara: Cartesia voice "mr Adi" chosen by the owner
+  vo: { file: "assets/vo.mp3", kata: "assets/vo.words.json", volume: 1, suara: "6edece3c-d971-45ee-8eda-6287b41862f0" },
   // Words per second used to estimate timing while there is no voiceover yet.
   tempo: 2.3,
   ambience: { nama: "ruang", volume: 0.18 },

@@ -8,7 +8,7 @@ Proyek: "Hari Ketika Uang Digunting Dua" — Kit Kertas (ramping), preset `koran
 | 2 BRIEF | ✅ disetujui |
 | 3 Storyboard + naskah | ✅ disetujui |
 | Kit: kerangka, mesin, SFX, susun, render | ✅ dibangun (Kit Kertas belum ada sebelumnya; opsi A "ramping" dipilih owner) |
-| 4 Suara (Cartesia) | ⏸ ditunda ke akhir atas permintaan owner; `tools/suara.mjs` belum ditulis |
+| 4 Suara (Cartesia) | ⛔ `tools/suara.mjs` siap; suara "mr Adi" (6edece3c…) dipilih; API menolak key (401) — menunggu key valid |
 | 5 Scene contoh `gunting` (s1) | ✅ owner minta lanjut ke scene |
 | 6 Produksi s2–s7 | ✅ papan (s2, s3), banding (s4), pasar (s5), daftar (s6), penutup (s7); snapshot dicek |
 | 7 Audio | ⬜ (SFX sudah dipasang per pemicu di naskah) |
