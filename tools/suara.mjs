@@ -14,6 +14,14 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import vm from "node:vm";
 
+// Node's built-in fetch ignores HTTPS_PROXY unless NODE_USE_ENV_PROXY=1 (Node >= 22.21).
+// Behind a proxy (e.g. a cloud session that injects the key), re-run this script with it on.
+if ((process.env.HTTPS_PROXY || process.env.https_proxy) && !process.env.NODE_USE_ENV_PROXY) {
+  const { status } = (await import("node:child_process")).spawnSync(process.execPath, process.argv.slice(1),
+    { stdio: "inherit", env: { ...process.env, NODE_USE_ENV_PROXY: "1" } });
+  process.exit(status ?? 1);
+}
+
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const P = (...a) => join(ROOT, ...a);
 const API = "https://api.cartesia.ai";
@@ -97,7 +105,9 @@ function simpanMp3(pcm, out) {
   const raw = P("assets", "_vo.pcm");
   writeFileSync(raw, pcm);
   try {
-    execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-f", "s16le", "-ar", String(SR), "-ac", "1", "-i", raw, "-b:a", "160k", out]);
+    // loudness-normalise for phones/social (-16 LUFS, true peak -1.5 dB)
+    execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-f", "s16le", "-ar", String(SR), "-ac", "1", "-i", raw,
+      "-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-ar", String(SR), "-b:a", "160k", out]);
   } finally { rmSync(raw, { force: true }); }
 }
 

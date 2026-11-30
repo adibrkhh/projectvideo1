@@ -64,7 +64,7 @@ Kertas.adegan("banding", (c) => {
   buat("div", "", dok.isi, { position: "absolute", left: "36px", right: "36px", top: "84px", height: "170px",
     background: "repeating-linear-gradient(to bottom, transparent 0 30px, rgba(31,27,22,0.35) 30px 32px)" });
   c.tempel(dok, "utang", { dari: "kanan" });
-  c.ketik(kop, d.dokumen, "utang+0.25", { cps: 24 });
+  c.ketik(kop, d.dokumen, "utang+0.1", { cps: 40 });
   const tU = c.t("utang");
   tl.to(kanan, { y: 370, x: 105, rotation: 7, scale: 0.6, duration: 0.45, ease: "power2.inOut" }, tU + 0.15);
 });

@@ -8,6 +8,7 @@ import { readFileSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import vm from "node:vm";
+import { execFileSync } from "node:child_process";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const P = (...a) => join(ROOT, ...a);
@@ -147,7 +148,8 @@ const wavDur = (file) => {
   if (b.toString("ascii", 0, 4) !== "RIFF") return null;
   return r3(b.readUInt32LE(40) / b.readUInt32LE(28));
 };
-const VOL = { whoosh: 0.45, ketik: 0.55, pensil: 0.6, spidol: 0.6, "balik-halaman": 0.6, salah: 0.5, benar: 0.5, centang: 0.7 };
+// SFX gains, balanced under a -16 LUFS voiceover
+const VOL = { whoosh: 0.22, ketik: 0.35, pensil: 0.4, spidol: 0.4, "balik-halaman": 0.4, salah: 0.35, benar: 0.35, centang: 0.45, stempel: 0.55, kres: 0.65, sobek: 0.45 };
 const putar = new Map();
 const audio = [];
 for (const sc of scenes) {
@@ -162,12 +164,16 @@ for (const sc of scenes) {
     if (!existsSync(P(rel))) { warn(`SFX "${nama}" belum ada. Jalankan: node tools/sfx.mjs ${nama}`); return; }
     audio.push({
       id: `sfx-${sc.id}-${k}`, src: rel, start: r3(Math.max(0, t)), dur: wavDur(P(rel)) ?? 1,
-      vol: opsi.volume ?? VOL[nama] ?? 0.8,
+      vol: opsi.volume ?? VOL[nama] ?? 0.5,
     });
   });
 }
 if (sumber === "suara" && voPath && existsSync(voPath)) {
-  audio.unshift({ id: "vo", src: N.vo.file, start: VO_LEAD, dur: r3(durasi - VO_LEAD), vol: N.vo.volume ?? 1 });
+  let voDur = durasi - VO_LEAD;
+  try { // clip slot = media length
+    voDur = Math.min(voDur, parseFloat(execFileSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", voPath]).toString()));
+  } catch { /* ffprobe missing: keep the scene-based length */ }
+  audio.unshift({ id: "vo", src: N.vo.file, start: VO_LEAD, dur: r3(voDur), vol: N.vo.volume ?? 1 });
 } else if (sumber === "suara") warn(`File suara ${N.vo.file} tidak ada, padahal ${N.vo.kata} ada.`);
 if (N.ambience?.nama) {
   const rel = `assets/sfx/amb-${N.ambience.nama}.mp3`;

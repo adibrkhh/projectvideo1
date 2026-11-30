@@ -7,3 +7,4 @@ renders/
 snapshots/
 *.log
 .DS_Store
+assets/coba-*.mp3
