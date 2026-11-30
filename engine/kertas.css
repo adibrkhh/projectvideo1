@@ -1,0 +1,114 @@
+/* engine/kertas.css — base styles + paper presets. Preset = class on #root. */
+@font-face { font-family: "Playfair Display"; font-weight: 700; src: url("../assets/fonts/playfair-display-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Playfair Display"; font-weight: 900; src: url("../assets/fonts/playfair-display-latin-900-normal.woff2") format("woff2"); }
+@font-face { font-family: "Special Elite"; font-weight: 400; src: url("../assets/fonts/special-elite-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Caveat"; font-weight: 700; src: url("../assets/fonts/caveat-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Libre Baskerville"; font-weight: 400; src: url("../assets/fonts/libre-baskerville-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Libre Baskerville"; font-weight: 700; src: url("../assets/fonts/libre-baskerville-latin-700-normal.woff2") format("woff2"); }
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #e9e0cb; }
+
+/* ---------- preset: koran (newsprint) ---------- */
+.preset-koran {
+  --alas: #e9e0cb;          /* page */
+  --kertas: #f6f0e1;        /* cards */
+  --kertas-2: #efe6d0;
+  --kraft: #c8a67a;
+  --tinta: #1f1b16;         /* ink */
+  --tinta-pudar: #5b5246;
+  --merah: #b0281f;         /* stamp red */
+  --biru: #234a7a;          /* pen blue */
+  --uang: #e4dbbd;          /* banknote paper */
+  --uang-tinta: #4e5d3f;    /* banknote ink */
+  --selotip: rgba(236, 226, 190, 0.78);
+  --bayangan: rgba(40, 30, 15, 0.28);
+  --huruf-judul: "Playfair Display", "DejaVu Serif", serif;
+  --huruf-teks: "Libre Baskerville", "DejaVu Serif", serif;
+  --huruf-ketik: "Special Elite", "Courier", monospace;
+  --huruf-tangan: "Caveat", cursive;
+}
+
+#root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--alas); font-family: var(--huruf-teks); color: var(--tinta); }
+
+/* page background: newsprint columns + grain */
+.alas { position: absolute; inset: 0; overflow: hidden; }
+.alas .kolom {
+  position: absolute; inset: 0;
+  background:
+    repeating-linear-gradient(to bottom, transparent 0 15px, rgba(60, 50, 35, 0.075) 15px 18px),
+    var(--alas);
+  -webkit-mask-image: repeating-linear-gradient(to right, #000 0 232px, transparent 232px 262px);
+  mask-image: repeating-linear-gradient(to right, #000 0 232px, transparent 232px 262px);
+  -webkit-mask-position: 44px 0; mask-position: 44px 0;
+}
+.alas .butir { position: absolute; inset: 0; background-image: url("../assets/tekstur/butir.png"); background-size: 256px 256px; }
+.alas .vinyet { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(70, 50, 20, 0.22) 100%); }
+
+/* scenes */
+.scene { position: absolute; inset: 0; overflow: hidden; }
+.panggung { position: absolute; inset: 0; transform-origin: 540px 1100px; }
+.lapis-teks { position: absolute; inset: 0; pointer-events: none; }
+
+/* generic paper piece: outer = shadow + motion, inner = shape (torn via clip-path) */
+.benda { position: absolute; will-change: transform; }
+.benda > .isi { position: absolute; inset: 0; }
+.bayang { filter: drop-shadow(0 6px 5px var(--bayangan)) drop-shadow(0 1px 1px rgba(0,0,0,0.18)); }
+.kertas-polos { background: var(--kertas); }
+.kertas-polos::after { /* faint fibre grain on every paper piece */
+  content: ""; position: absolute; inset: 0; background-image: url("../assets/tekstur/serat.png"); background-size: 256px 256px;
+}
+
+/* tape */
+.selotip { position: absolute; height: 46px; background:
+  repeating-linear-gradient(90deg, rgba(255,255,255,0.12) 0 3px, transparent 3px 9px), var(--selotip);
+  box-shadow: 0 1px 2px rgba(0,0,0,0.12); transform-origin: 0 50%;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 6px, #000 calc(100% - 6px), transparent 100%);
+}
+
+/* rubber stamp */
+.stempel { position: absolute; white-space: nowrap; text-align: center; color: var(--merah);
+  font-family: var(--huruf-judul); font-weight: 900; letter-spacing: 0.04em; text-transform: uppercase;
+  border: 7px solid currentColor; border-radius: 10px; padding: 6px 22px 2px; line-height: 1.05;
+  outline: 3px solid currentColor; outline-offset: 5px; mix-blend-mode: multiply;
+  -webkit-mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.08' numOctaves='3' seed='11'/><feComponentTransfer><feFuncA type='discrete' tableValues='0 1 1 1 1 1 1'/></feComponentTransfer><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0'/></filter><rect width='260' height='260' filter='url(%23n)'/></svg>");
+  mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.08' numOctaves='3' seed='11'/><feComponentTransfer><feFuncA type='discrete' tableValues='0 1 1 1 1 1 1'/></feComponentTransfer><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0'/></filter><rect width='260' height='260' filter='url(%23n)'/></svg>");
+}
+
+/* text zone (y 340–720): big title + caption strip */
+.judul { position: absolute; left: 90px; right: 90px; top: 360px; height: 250px; display: flex; align-items: center; justify-content: center; text-align: center; }
+.judul .isi-judul { font-family: var(--huruf-judul); font-weight: 900; font-size: 118px; line-height: 0.98; letter-spacing: -0.01em; text-wrap: balance; }
+.judul.cap .isi-judul { color: var(--merah); border: 9px solid currentColor; outline: 4px solid currentColor; outline-offset: 7px; border-radius: 14px; padding: 10px 28px 2px; mix-blend-mode: multiply; text-transform: uppercase; }
+.judul.ketik .isi-judul { font-family: var(--huruf-ketik); font-weight: 400; font-size: 96px; letter-spacing: 0; }
+.judul.coret .isi-judul { position: relative; }
+.caption { position: absolute; left: 0; right: 0; top: 636px; display: flex; justify-content: center; white-space: nowrap; }
+.caption .isi { position: relative; padding: 12px 30px 10px; font-family: var(--huruf-ketik); font-size: 44px; color: var(--tinta); background: var(--kertas); }
+
+/* hand-drawn svg strokes */
+svg.coretan { position: absolute; overflow: visible; }
+svg.coretan path, svg.coretan circle, svg.coretan line { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+
+/* typewriter chars */
+.huruf { opacity: 0; }
+
+/* source footnote */
+.sumber { position: absolute; left: 90px; right: 90px; bottom: 250px; text-align: center; font-family: var(--huruf-ketik); font-size: 26px; color: var(--tinta-pudar); }
+
+/* stylised banknote (not a replica of any real note) */
+.uang { position: absolute; top: 0; color: var(--uang-tinta); font-family: var(--huruf-judul); }
+.uang-pola { position: absolute; inset: 0;
+  background:
+    repeating-radial-gradient(circle at 22% 50%, transparent 0 9px, rgba(78, 93, 63, 0.16) 9px 10px),
+    repeating-radial-gradient(circle at 78% 50%, transparent 0 9px, rgba(120, 80, 40, 0.12) 9px 10px),
+    linear-gradient(100deg, #e9e0c2, #ddd2ae 50%, #e7dcbc); }
+.uang-bingkai { position: absolute; inset: 16px; border: 3px solid currentColor; outline: 1px solid currentColor; outline-offset: 6px; border-radius: 6px; }
+.uang-medali { position: absolute; left: 7%; top: 50%; width: 30%; aspect-ratio: 1; transform: translateY(-50%); border-radius: 50%;
+  border: 3px solid currentColor; outline: 1px solid currentColor; outline-offset: 5px;
+  background: repeating-conic-gradient(rgba(78, 93, 63, 0.22) 0 4deg, transparent 4deg 9deg); display: flex; align-items: center; justify-content: center; }
+.uang-medali-isi { font-weight: 900; font-size: 110px; line-height: 1; background: var(--uang); border-radius: 50%; width: 64%; aspect-ratio: 1; display: flex; align-items: center; justify-content: center; border: 2px solid currentColor; }
+.uang-sudut { position: absolute; font-weight: 900; font-size: 48px; line-height: 1; }
+.uang-sudut.kiri-atas { left: 34px; top: 30px; } .uang-sudut.kanan-atas { right: 34px; top: 30px; }
+.uang-sudut.kiri-bawah { left: 34px; bottom: 26px; } .uang-sudut.kanan-bawah { right: 34px; bottom: 26px; }
+.uang-tengah { position: absolute; left: 42%; right: 8%; top: 50%; transform: translateY(-50%); text-align: center; }
+.uang-besar { font-weight: 900; font-size: 64px; letter-spacing: 0.06em; line-height: 1.1; }
+.uang-kecil { font-family: var(--huruf-teks); font-weight: 700; font-size: 22px; letter-spacing: 0.3em; }

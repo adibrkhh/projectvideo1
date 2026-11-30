@@ -1,0 +1,16 @@
+{
+  "name": "kit-kertas",
+  "private": true,
+  "type": "module",
+  "description": "Kit Kertas — paper-collage vertical videos on HyperFrames",
+  "scripts": {
+    "susun": "node tools/susun.mjs",
+    "sfx": "node tools/sfx.mjs",
+    "suara": "node tools/suara.mjs",
+    "check": "npx --yes hyperframes@0.10.0 check",
+    "snap": "node tools/snap.mjs",
+    "dev": "npx --yes hyperframes@0.10.0 preview",
+    "render": "node tools/render.mjs"
+  },
+  "engines": { "node": ">=22.19" }
+}

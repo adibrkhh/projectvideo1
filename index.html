@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="id" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <link rel="stylesheet" href="engine/kertas.css" />
+    <script src="vendor/gsap.min.js"></script>
+  </head>
+  <body>
+    <div
+      id="root"
+      class="preset-koran"
+      data-composition-id="main"
+      data-start="0"
+      data-ikut-durasi
+      data-duration="61.03333333333333"
+      data-width="1080"
+      data-height="1920"
+    >
+      <div id="alas" class="clip alas" data-start="0" data-ikut-durasi data-duration="61.03333333333333" data-track-index="0">
+        <div class="kolom"></div>
+        <div class="butir"></div>
+        <div class="vinyet"></div>
+      </div>
+      <!-- SUSUN:SCENE -->
+      <div id="scene-s1" class="clip scene" data-start="0" data-duration="6.2" data-track-index="1"></div>
+      <div id="scene-s2" class="clip scene" data-start="6.2" data-duration="7.5" data-track-index="1"></div>
+      <div id="scene-s3" class="clip scene" data-start="13.7" data-duration="7.833" data-track-index="1"></div>
+      <div id="scene-s4" class="clip scene" data-start="21.533333333333335" data-duration="12.067" data-track-index="1"></div>
+      <div id="scene-s5" class="clip scene" data-start="33.6" data-duration="8.633" data-track-index="1"></div>
+      <div id="scene-s6" class="clip scene" data-start="42.233333333333334" data-duration="11.933" data-track-index="1"></div>
+      <div id="scene-s7" class="clip scene" data-start="54.166666666666664" data-duration="6.867" data-track-index="1"></div>
+      <!-- /SUSUN:SCENE -->
+      <!-- SUSUN:AUDIO -->
+      <audio id="ambience" src="assets/sfx/amb-ruang.mp3" data-start="0" data-duration="61.03333333333333" data-volume="0.18" data-fade-in="1" data-fade-out="1.5" data-track-index="3"></audio>
+      <audio id="sfx-s1-0" src="assets/sfx/selotip-tempel-1.wav" data-start="0.3" data-duration="0.62" data-volume="0.8" data-track-index="4"></audio>
+      <audio id="sfx-s1-1" src="assets/sfx/spidol-1.wav" data-start="1" data-duration="0.42" data-volume="0.6" data-track-index="4"></audio>
+      <audio id="sfx-s1-2" src="assets/sfx/gunting-buka-1.wav" data-start="3.308" data-duration="0.3" data-volume="0.8" data-track-index="4"></audio>
+      <audio id="sfx-s1-3" src="assets/sfx/gunting-buka-2.wav" data-start="3.708" data-duration="0.3" data-volume="0.8" data-track-index="4"></audio>
+      <audio id="sfx-s1-4" src="assets/sfx/kres-1.wav" data-start="4.058" data-duration="0.3" data-volume="0.8" data-track-index="4"></audio>
+      <audio id="sfx-s1-5" src="assets/sfx/sobek-1.wav" data-start="5.537" data-duration="0.45" data-volume="0.8" data-track-index="4"></audio>
+      <audio id="sfx-s2-0" src="assets/sfx/whoosh-1.wav" data-start="6.2" data-duration="0.5" data-volume="0.45" data-track-index="4"></audio>
+      <audio id="sfx-s2-1" src="assets/sfx/balik-halaman-1.wav" data-start="6.3" data-duration="0.5" data-volume="0.6" data-track-index="4"></audio>
+      <audio id="sfx-s2-2" src="assets/sfx/stempel-1.wav" data-start="8.836" data-duration="0.35" data-volume="0.8" data-track-index="4"></audio>
+      <audio id="sfx-s2-3" src="assets/sfx/pensil-1.wav" data-start="12.268" data-duration="0.5" data-volume="0.6" data-track-index="4"></audio>
+      <audio id="sfx-s3-0" src="assets/sfx/whoosh-2.wav" data-start="13.7" data-duration="0.5" data-volume="0.45" data-track-index="4"></audio>
+      <audio id="sfx-s3-1" src="assets/sfx/tempel-1.wav" data-start="14.956" data-duration="0.22" data-volume="0.8" data-track-index="4"></audio>
+      <audio id="sfx-s3-2" src="assets/sfx/ketik-1.wav" data-start="15.256" data-duration="0.75" data-volume="0.55" data-track-index="4"></audio>
+      <audio id="sfx-s3-3" src="assets/sfx/ketik-2.wav" data-start="18.762" data-duration="0.75" data-volume="0.55" data-track-index="4"></audio>
+      <audio id="sfx-s4-0" src="assets/sfx/whoosh-3.wav" data-start="21.533" data-duration="0.5" data-volume="0.45" data-track-index="4"></audio>
+      <audio id="sfx-s4-1" src="assets/sfx/spidol-2.wav" data-start="23.64" data-duration="0.42" data-volume="0.6" data-track-index="4"></audio>
+      <audio id="sfx-s4-2" src="assets/sfx/stempel-2.wav" data-start="28.753" data-duration="0.35" data-volume="0.8" data-track-index="4"></audio>
+      <audio id="sfx-s4-3" src="assets/sfx/whoosh-1.wav" data-start="30.608" data-duration="0.5" data-volume="0.45" data-track-index="4"></audio>
+      <audio id="sfx-s4-4" src="assets/sfx/tempel-2.wav" data-start="32.237" data-duration="0.22" data-volume="0.8" data-track-index="4"></audio>
+      <audio id="sfx-s5-0" src="assets/sfx/whoosh-2.wav" data-start="33.6" data-duration="0.5" data-volume="0.45" data-track-index="4"></audio>
+      <audio id="sfx-s5-1" src="assets/sfx/tempel-3.wav" data-start="34.925" data-duration="0.22" data-volume="0.8" data-track-index="4"></audio>
+      <audio id="sfx-s5-2" src="assets/sfx/spidol-3.wav" data-start="37.598" data-duration="0.42" data-volume="0.6" data-track-index="4"></audio>
+      <audio id="sfx-s5-3" src="assets/sfx/tempel-1.wav" data-start="39.514" data-duration="0.22" data-volume="0.8" data-track-index="4"></audio>
+      <audio id="sfx-s5-4" src="assets/sfx/salah-1.wav" data-start="41.23" data-duration="0.5" data-volume="0.5" data-track-index="4"></audio>
+      <audio id="sfx-s6-0" src="assets/sfx/whoosh-3.wav" data-start="42.233" data-duration="0.5" data-volume="0.45" data-track-index="4"></audio>
+      <audio id="sfx-s6-1" src="assets/sfx/tempel-2.wav" data-start="45.399" data-duration="0.22" data-volume="0.8" data-track-index="4"></audio>
+      <audio id="sfx-s6-2" src="assets/sfx/centang-1.wav" data-start="45.899" data-duration="0.3" data-volume="0.7" data-track-index="4"></audio>
+      <audio id="sfx-s6-3" src="assets/sfx/tempel-3.wav" data-start="47.811" data-duration="0.22" data-volume="0.8" data-track-index="4"></audio>
+      <audio id="sfx-s6-4" src="assets/sfx/centang-2.wav" data-start="48.311" data-duration="0.3" data-volume="0.7" data-track-index="4"></audio>
+      <audio id="sfx-s6-5" src="assets/sfx/tempel-1.wav" data-start="48.918" data-duration="0.22" data-volume="0.8" data-track-index="4"></audio>
+      <audio id="sfx-s6-6" src="assets/sfx/centang-3.wav" data-start="49.418" data-duration="0.3" data-volume="0.7" data-track-index="4"></audio>
+      <audio id="sfx-s6-7" src="assets/sfx/stempel-3.wav" data-start="53.072" data-duration="0.35" data-volume="0.8" data-track-index="4"></audio>
+      <audio id="sfx-s7-0" src="assets/sfx/whoosh-1.wav" data-start="54.167" data-duration="0.5" data-volume="0.45" data-track-index="4"></audio>
+      <audio id="sfx-s7-1" src="assets/sfx/selotip-tempel-2.wav" data-start="55.151" data-duration="0.62" data-volume="0.8" data-track-index="4"></audio>
+      <audio id="sfx-s7-2" src="assets/sfx/tempel-2.wav" data-start="57.776" data-duration="0.22" data-volume="0.8" data-track-index="4"></audio>
+      <!-- /SUSUN:AUDIO -->
+    </div>
+
+    <script src="engine/ref.js"></script>
+    <script src="naskah.js"></script>
+    <script src="build/waktu.js"></script>
+    <script src="engine/kertas.js"></script>
+    <!-- ADEGAN: one <script> per file in adegan/ -->
+    <script src="adegan/gunting.js"></script>
+    <!-- /ADEGAN -->
+    <script>
+      Kertas.jalankan();
+    </script>
+  </body>
+</html>
