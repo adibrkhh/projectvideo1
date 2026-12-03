@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+  <defs>
+    <radialGradient id="lampu" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ffd27a" stop-opacity="0.85"/>
+      <stop offset="0.45" stop-color="#f6a94a" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#f6a94a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="malam" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1b2a4a"/>
+      <stop offset="1" stop-color="#2f4a72"/>
+    </linearGradient>
+    <linearGradient id="laut" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2a4f7a"/>
+      <stop offset="1" stop-color="#16324f"/>
+    </linearGradient>
+    <linearGradient id="dinding" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6b4127"/>
+      <stop offset="1" stop-color="#4e2d1a"/>
+    </linearGradient>
+    <clipPath id="jendela"><rect x="1180" y="190" width="520" height="360" rx="10"/></clipPath>
+  </defs>
+
+  <!-- wooden wall: vertical planks -->
+  <rect width="1920" height="1080" fill="url(#dinding)"/>
+  <g stroke="#3b2113" stroke-width="4" opacity="0.55">
+    <line x1="120" y1="0" x2="120" y2="820"/><line x1="260" y1="0" x2="260" y2="820"/>
+    <line x1="400" y1="0" x2="400" y2="820"/><line x1="540" y1="0" x2="540" y2="820"/>
+    <line x1="680" y1="0" x2="680" y2="820"/><line x1="820" y1="0" x2="820" y2="820"/>
+    <line x1="960" y1="0" x2="960" y2="820"/><line x1="1100" y1="0" x2="1100" y2="820"/>
+    <line x1="1780" y1="0" x2="1780" y2="820"/>
+  </g>
+  <!-- roof beam -->
+  <rect x="0" y="70" width="1920" height="54" fill="#3f2414"/>
+  <rect x="0" y="118" width="1920" height="8" fill="#2c180c" opacity="0.6"/>
+
+  <!-- window with night sea + moon -->
+  <rect x="1160" y="170" width="560" height="400" rx="16" fill="#3f2414"/>
+  <g clip-path="url(#jendela)">
+    <rect x="1180" y="190" width="520" height="360" fill="url(#malam)"/>
+    <circle cx="1580" cy="270" r="44" fill="#f4ecc8"/>
+    <circle cx="1600" cy="258" r="44" fill="#253a60" opacity="0.0"/>
+    <g fill="#f4ecc8"><circle cx="1260" cy="240" r="3"/><circle cx="1340" cy="300" r="2.5"/><circle cx="1470" cy="225" r="2"/><circle cx="1650" cy="350" r="2.5"/></g>
+    <rect x="1180" y="420" width="520" height="130" fill="url(#laut)"/>
+    <path d="M1180 430 Q1240 418 1300 430 T1420 430 T1540 430 T1660 430 T1780 430" stroke="#5f86b5" stroke-width="5" fill="none" opacity="0.7"/>
+    <path d="M1500 470 h120 M1530 495 h80" stroke="#f4ecc8" stroke-width="5" stroke-linecap="round" opacity="0.55"/>
+  </g>
+  <rect x="1432" y="190" width="16" height="360" fill="#3f2414"/>
+  <rect x="1180" y="362" width="520" height="14" fill="#3f2414"/>
+
+  <!-- floor -->
+  <rect x="0" y="820" width="1920" height="260" fill="#8a5a36"/>
+  <g stroke="#6b4127" stroke-width="5"><line x1="0" y1="880" x2="1920" y2="880"/><line x1="0" y1="960" x2="1920" y2="960"/><line x1="0" y1="1040" x2="1920" y2="1040"/></g>
+  <!-- woven mat -->
+  <path d="M330 860 L1120 860 L1180 1010 L270 1010 Z" fill="#c9a15c" stroke="#3b2113" stroke-width="5"/>
+  <g stroke="#a57f3e" stroke-width="4"><line x1="400" y1="860" x2="360" y2="1010"/><line x1="520" y1="860" x2="500" y2="1010"/><line x1="640" y1="860" x2="640" y2="1010"/><line x1="760" y1="860" x2="780" y2="1010"/><line x1="880" y1="860" x2="920" y2="1010"/><line x1="1000" y1="860" x2="1060" y2="1010"/></g>
+
+  <!-- lamp glow (behind characters) -->
+  <circle cx="420" cy="760" r="520" fill="url(#lampu)"/>
+
+  <!-- cloth swing (ayunan) hanging from beam -->
+  <g stroke="#3b2113" stroke-width="6" fill="none">
+    <path d="M1010 124 L930 600"/><path d="M1010 124 L1110 600"/>
+  </g>
+  <path d="M900 590 Q1020 760 1140 590 Q1020 640 900 590 Z" fill="#c0392b" stroke="#3b2113" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M930 610 Q1020 700 1110 610" stroke="#f0c75e" stroke-width="7" fill="none"/>
+  <!-- baby face peeking -->
+  <circle cx="1020" cy="612" r="40" fill="#a86b45" stroke="#3b2113" stroke-width="5"/>
+  <path d="M990 600 q8 -8 16 0 M1034 600 q8 -8 16 0" stroke="#3b2113" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <path d="M1010 625 q10 6 20 0" stroke="#3b2113" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <path d="M985 585 Q1020 560 1055 585" fill="#f6e3b4" stroke="#3b2113" stroke-width="5"/>
+
+  <!-- grandmother, seated, one hand on the swing rope -->
+  <g stroke="#3b2113" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+    <!-- sarong / lap -->
+    <path d="M520 960 Q560 820 700 800 L860 800 Q930 860 900 960 Z" fill="#2e5e8c"/>
+    <path d="M560 920 Q700 900 880 930" stroke="#f0c75e" stroke-width="6" fill="none"/>
+    <!-- body / kebaya -->
+    <path d="M610 820 Q600 640 700 590 L780 590 Q860 640 850 820 Z" fill="#e9d9b8"/>
+    <path d="M700 590 L740 680 L780 590" fill="none"/>
+    <!-- arm reaching to swing rope -->
+    <path d="M820 650 Q900 640 930 600" fill="none" stroke-width="30" stroke="#3b2113"/>
+    <path d="M820 650 Q900 640 930 600" fill="none" stroke-width="20" stroke="#e9d9b8"/>
+    <circle cx="936" cy="596" r="18" fill="#8d5a3b"/>
+    <!-- other hand on lap -->
+    <circle cx="660" cy="800" r="18" fill="#8d5a3b"/>
+    <!-- head -->
+    <circle cx="740" cy="500" r="80" fill="#8d5a3b"/>
+    <!-- headscarf (kerudung) -->
+    <path d="M655 520 Q640 400 740 395 Q845 400 828 520 Q815 470 740 462 Q668 468 655 520 Z" fill="#6c8f4e"/>
+    <path d="M655 520 Q650 600 690 610" fill="none" stroke="#3b2113"/>
+    <path d="M655 520 Q645 590 700 612 L690 560 Z" fill="#6c8f4e"/>
+    <!-- face: closed smiling eyes, singing mouth, wrinkles -->
+    <path d="M705 505 q12 10 24 0 M752 505 q12 10 24 0" fill="none" stroke-width="5"/>
+    <ellipse cx="742" cy="545" rx="13" ry="10" fill="#5a2a1a" stroke-width="4"/>
+    <path d="M700 525 q-8 6 -14 2 M784 525 q8 6 14 2" fill="none" stroke-width="3" opacity="0.6"/>
+    <circle cx="704" cy="530" r="9" fill="#c47a5a" stroke="none" opacity="0.5"/>
+    <circle cx="782" cy="530" r="9" fill="#c47a5a" stroke="none" opacity="0.5"/>
+  </g>
+
+  <!-- oil lamp on floor -->
+  <g stroke="#3b2113" stroke-width="5" stroke-linejoin="round">
+    <path d="M380 860 L460 860 L450 800 L390 800 Z" fill="#b8862f"/>
+    <rect x="400" y="770" width="40" height="30" rx="6" fill="#d9a441"/>
+    <path d="M420 770 Q402 742 420 712 Q438 742 420 770 Z" fill="#ffcf5a"/>
+  </g>
+
+  <!-- floating musical notes (the lullaby) -->
+  <g fill="#f6e3b4" stroke="#3b2113" stroke-width="4" opacity="0.95">
+    <g transform="translate(820 360) rotate(-10)"><ellipse cx="0" cy="40" rx="18" ry="13"/><rect x="14" y="-30" width="7" height="70" stroke="none"/><path d="M18 -30 q30 10 26 40" fill="none" stroke="#f6e3b4" stroke-width="8"/></g>
+    <g transform="translate(920 270) rotate(8)"><ellipse cx="0" cy="40" rx="16" ry="12"/><rect x="12" y="-26" width="7" height="66" stroke="none"/></g>
+    <g transform="translate(1040 330) rotate(-6)"><ellipse cx="0" cy="34" rx="15" ry="11"/><ellipse cx="44" cy="26" rx="15" ry="11"/><path d="M12 34 V-20 L56 -28 V26" fill="none" stroke="#f6e3b4" stroke-width="7"/></g>
+  </g>
+
+  <!-- soft vignette -->
+  <radialGradient id="vinyet" cx="50%" cy="50%" r="75%"><stop offset="0.6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.35"/></radialGradient>
+  <rect width="1920" height="1080" fill="url(#vinyet)"/>
+</svg>
