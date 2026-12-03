@@ -63,6 +63,8 @@ Aturan isi: **tanpa** jenazah, darah, orang tenggelam, atau kepanikan berlebihan
 | 30 | Isinya bisa diringkas jadi tiga hal. Satu, kalau gempanya kuat. Dua, kalau air laut surut. Tiga, jangan ke pantai. Larilah ke bukit. | P | Diagram 3 langkah dengan ikon: gempa kuat → laut surut → lari ke bukit (muncul satu per satu). | diam | bukit |
 | 31 | Tiga langkah. Begitu sederhana sampai anak kecil pun hafal. | I | A little girl counting on three fingers proudly to her grandmother, both smiling. | zoom-in | anak kecil |
 | 32 | Dan inilah kecerdikannya. Lagu tidak butuh listrik. Tidak butuh sinyal. Lagu tinggal di kepala, ikut ke mana pun orang pergi. | I | A boy walking with his father to the fields humming, little musical notes following them, no electric poles anywhere. | geser-kanan | kecerdikannya |
+| 32a | Kenapa lagu, bukan nasihat biasa? Nasihat cukup didengar sekali, lalu bisa lupa. Lagu punya irama dan rima. Didengar setiap malam, sejak bayi sampai dewasa. Lama-lama ia menempel, bahkan sebelum seseorang mengerti artinya. | I | A child at different ages (baby in a swing, small kid, teenager) in three side-by-side panels, the same grandmother singing in each, musical notes connecting the panels. | geser-kanan | irama |
+| 32b | Dan karena dinyanyikan bersama, tidak ada satu orang pun yang menjadi satu-satunya penyimpan cerita. Kalau satu tetua pergi, lagunya tetap tinggal di ratusan kepala yang lain. | I | Many villagers of all ages singing together in a circle at night around a lamp, warm atmosphere, faces glowing. | zoom-out | ratusan kepala |
 | 33 | Selama hampir seratus tahun, Simeulue terus bernyanyi. Sambil menunggu hari yang semoga tak pernah datang. | I | Time-passing montage in one frame: three generations (grandmother, mother, child) singing on the same porch, the house slightly changing (thatch to zinc roof). | zoom-out | seratus tahun |
 
 ## BABAK 3 — 26 Desember 2004 (5:15–7:30)
@@ -72,6 +74,8 @@ Aturan isi: **tanpa** jenazah, darah, orang tenggelam, atau kepanikan berlebihan
 | 34 | Babak ketiga. Hari itu akhirnya datang. | K | Kartu babak: "BABAK 3 · 26 DESEMBER 2004". | diam | 2004 |
 | 35 | Minggu pagi, dua puluh enam Desember dua ribu empat. Hari libur. Banyak warga sedang di rumah dan di kebun. | I | Modern-day Simeulue village 2004: concrete and wooden houses, motorbike, people relaxing on a Sunday morning, kids playing, sea calm. | geser-kanan | Minggu pagi |
 | 36 | Sekitar pukul delapan pagi, tanah bergoyang hebat. Lama. Jauh lebih lama dari gempa biasa. | I | Inside a house: glasses rattling, a wall clock showing 8 o'clock, family bracing under a doorframe. | diam + goyang | lama |
+| 36a | Salah satu warga, Mohd Riswan, masih ingat cerita ayahnya sebelum tidur. "Dengarkan cerita ini," kata sang ayah. "Gempa disusul gelombang raksasa. Kalau gempanya kuat, lalu air laut surut, segera cari tempat tinggi." | I | Flashback in warm sepia flat style: a father sitting beside his young son on a sleeping mat at night, telling a story, oil lamp, the boy listening with big eyes. | zoom-in pelan | tempat tinggi |
+| 36b | Pesan sesederhana itu, yang diulang di ribuan rumah selama puluhan tahun, sekarang benar-benar diuji. | I | Wide shot of the village at the moment the shaking stops: everyone stepping out of their houses and looking toward the sea at the same time. | zoom-out | diuji |
 | 37 | Lalu mata para orang tua tertuju ke laut. Airnya mulai surut. | I | Elderly villagers on the shore pointing at the sea pulling back, exposed seabed, serious faces. | zoom-out | surut |
 | 38 | Di saat seperti itu, tidak ada yang perlu berpikir panjang. Satu kata langsung terdengar dari mulut ke mulut. Smong! Smong! | I | A man cupping his hands and shouting, others turning their heads, word spreading through the village (visualized as small sound waves, no text). | zoom-in | Smong! |
 | 39 | Warga menggendong anak, menuntun orang tua, dan berlari ke bukit. | I | Villagers running uphill on a path through green slopes: a father carrying a child on his shoulders, a young woman guiding a grandmother, orderly and urgent. | naik | bukit |
@@ -102,7 +106,11 @@ Aturan isi: **tanpa** jenazah, darah, orang tenggelam, atau kepanikan berlebihan
 | 54 | Tapi teknologi bisa gagal. Listrik padam, sirene rusak, sinyal hilang. | I | The same siren tower at dusk with lights off, a phone showing no signal icon, power lines down — symbolic, calm. | zoom-in | gagal |
 | 55 | Tahun dua ribu delapan belas, gempa dan tsunami melanda Palu. Lebih dari dua ribu orang meninggal, dan lebih dari seribu orang hilang. | I | Palu bay with the city and mountains, a long bridge silhouette, grey somber sky, no people, respectful tone. | geser-kanan pelan | Palu |
 | 56 | Ironisnya, peneliti mencatat leluhur di lembah Palu juga punya istilah sendiri untuk tsunami. Tapi pengetahuan itu sudah lama terlupakan. | I | An old Kaili elder figure fading like a faded photograph, empty space where a story used to be. | zoom-out | terlupakan |
+| 56a | Padahal di tempat lain di dunia, leluhur menemukan cara yang mirip. Di Kepulauan Surin, Thailand, suku laut Moken punya legenda gelombang besar bernama laboon. Pagi itu, tahun dua ribu empat, mereka melihat laut surut dan langsung lari ke tempat tinggi. | I | Moken sea nomads with traditional wooden houseboats near a small Thai island, people climbing up a forested hill while the sea pulls back behind them. | geser-kanan | laboon |
+| 56b | Di Jepang, ada desa kecil bernama Aneyoshi. Leluhurnya memasang batu peringatan dengan pesan, jangan bangun rumah di bawah titik ini. Tahun dua ribu sebelas, tsunami besar datang, dan gelombangnya berhenti sebelum mencapai rumah-rumah warga. | I | An old tall stone tablet on a green hillside in rural Japan, a small village of houses above it, the sea far below (no readable text on the stone). | naik | Aneyoshi |
+| 56c | Lagu, cerita, atau batu. Bentuknya beda-beda, tapi idenya sama. Peringatan harus dibuat supaya sulit dilupakan. | P | Diagram tiga ikon berdampingan: not lagu (Simeulue) · gelombang dalam buku cerita (Moken) · batu prasasti (Aneyoshi), dihubungkan satu garis. | zoom-out | sulit dilupakan |
 | 57 | Simeulue mengajarkan sesuatu yang sederhana. Pengetahuan baru benar-benar hidup kalau terus diceritakan. | I | A modern Simeulue grandmother telling the smong story to grandchildren holding smartphones, everyone listening. | zoom-in | diceritakan |
+| 57a | Di Simeulue sendiri, smong kini diajarkan di sekolah dasar dan sekolah menengah pertama. Lagu nenek moyang itu resmi masuk ke ruang kelas. | I | A primary school classroom on Simeulue, a teacher leading children singing, a simple drawing of a wave and a hill on the blackboard (no text). | geser-kiri | sekolah |
 | 58 | Hari ini, smong masih dinyanyikan. Dibuat komik, film pendek, bahkan lagu pop. Supaya generasi yang belum pernah melihat laut surut, tetap tahu harus lari ke mana. | I | Collage: a school class singing, a comic book page shape, a young musician with a guitar on stage — all about the same wave-and-hill motif. | geser-kiri | dinyanyikan |
 | 59 | Tiga hal itu bukan cuma untuk Simeulue. Gempa kuat. Air laut surut. Lari ke tempat tinggi. | P | Diagram 3 langkah dari shot 30, kini dengan latar peta Indonesia. | diam | tempat tinggi |
 
@@ -116,10 +124,14 @@ Aturan isi: **tanpa** jenazah, darah, orang tenggelam, atau kepanikan berlebihan
 ---
 
 ## Ringkasan produksi
-- **61 shot**: 43 ilustrasi (owner), 12 kartu teks/data, 6 peta/diagram (Claude).
-- **Panjang narasi**: 933 kata, 6.330 karakter → ±7–8 menit pada tempo 2 kata/detik (bukan 10 menit seperti target BRIEF).
+- **69 shot**: 50 ilustrasi (owner), 12 kartu teks/data, 7 peta/diagram (Claude).
+- **Panjang narasi**: 1.148 kata, 7.787 karakter → ±9–9,5 menit dengan tempo "mr Adi" (±2 kata/detik di video pertama). Di atas batas 8 menit untuk iklan tengah (mid-roll).
 - **Sumber** dicantumkan di deskripsi video (lihat BRIEF.md) dan sebagai catatan kecil di kartu data 05 & 43.
 - **Catatan fakta di narasi:**
   - 43: "lebih dari seratus ribu" untuk seluruh Aceh = batas bawah yang aman; angka pasti berbeda antarsumber.
   - 48: "sekitar seribu" (sumber: 915–1.314).
   - 56: istilah lokal Palu hanya dari 1 sumber (The Conversation 2018) → narasi menyebut "peneliti mencatat", tanpa menyebut istilahnya.
+  - 36a: kutipan Mohd Riswan dari The World/Pulitzer Center (27 Des 2024), diterjemahkan.
+  - 56a: Moken/laboon — liputan jurnalistik & kajian etnografi (SCMP, INGV, New Mandala); narasi tidak menyebut angka korban.
+  - 56b: Aneyoshi — Smithsonian, NBC/AP (2011). Tahun pemasangan batu tidak disebut (sumber berbeda: 1896 vs 1930-an).
+  - 57a: smong masuk kurikulum SD & SMP Simeulue — UN Indonesia.
